@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Post & Cari/Need - HYDRO BOSS</title>
+    <style>
+        /* Gaya Dasar */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #121212; /* Latar belakang gelap */
+            color: #E0E0E0;
+        }
+
+        /* Kontainer Utama */
+        .container {
+            text-align: center;
+            padding: 20px;
+            background-color: #1E1E1E;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); /* Efek cahaya neon */
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* Gaya Gambar */
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #00FFFF; /* Border neon */
+        }
+
+        /* Gaya Tombol */
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Gaya Tombol Jasa Post */
+        #jasaPostButton {
+            background-color: #007BFF; /* Biru */
+            color: white;
+        }
+
+        #jasaPostButton:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Gaya Tombol Jasa Cari/Need */
+        #jasaCariButton {
+            background-color: #FF00FF; /* Magenta/Ungu */
+            color: white;
+        }
+
+        #jasaCariButton:hover {
+            background-color: #CC00CC;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Gaya Tombol WhatsApp */
+        #whatsappButton {
+            width: 100%;
+            padding: 15px;
+            background-color: #25D366; /* Hijau WhatsApp */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #whatsappButton:hover {
+            background-color: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .whatsapp-icon {
+            font-size: 1.2em; /* Anda bisa menggunakan ikon font di sini, atau teks/emoji */
+        }
+
+        /* Pemberitahuan Salin */
+        #copyNotification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .notification-show {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image-container">
+        <img src="file_00000000fc407209be0b0f4473d7be00-removebg-preview.png" alt="Hydro Boss - Jasa Post & Cari/Need">
+    </div>
+
+    <div class="button-group">
+        <button id="jasaPostButton" class="action-button" onclick="copyText('post')">
+            JASA POST
+        </button>
+        <button id="jasaCariButton" class="action-button" onclick="copyText('cari')">
+            JASA CARI/NEED
+        </button>
+    </div>
+
+    <button id="whatsappButton" onclick="window.open('https://wa.me/6282234601404', '_blank')">
+        <span class="whatsapp-icon">📞</span> HUBUNGI WHATSAPP
+    </button>
+</div>
+
+<div id="copyNotification">Teks berhasil disalin!</div>
+
+<script>
+    const teksJasaPost = `*[ JASA POST BY HYDRO BOSS ]*
+        *[BUKAN AKUN ADMIN]*
+
+JENIS ITEM :
+LOGIN :
+BIND :
+MINES :
+HARGA :
+NO LU : 
+NAMA JB LU :
+REKBER : _HYDRO BOSS TENTUNYA_
+
+Note: wajib menggunakan MC/rekber hydro agar terhindar dari penipuan`;
+
+    const teksJasaCari = `*[FORMAT NEED BY HYDRO BOSS]*
+           *[BUKAN AKUN ADMIN]*
+
+AKUN :
+LOG :
+BIND :
+NO LU : 
+HARGA :
+WAJIB : FREE CEIN 
+REKBER : _HYDRO BOSS TENTUNYA_
+
+Note: wajib menggunakan MC/rekber hydro agar terhindar dari penipuan`;
+
+    function copyText(type) {
+        let textToCopy = '';
+        if (type === 'post') {
+            textToCopy = teksJasaPost;
+        } else if (type === 'cari') {
+            textToCopy = teksJasaCari;
+        } else {
+            return;
+        }
+
+        // Menggunakan Clipboard API modern
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            showNotification();
+            // Langsung buka WhatsApp setelah menyalin
+            window.open('https://wa.me/6282234601404', '_blank');
+        }).catch(err => {
+            // Fallback untuk browser lama atau jika gagal
+            fallbackCopyTextToClipboard(textToCopy);
+            showNotification();
+            window.open('https://wa.me/6282234601404', '_blank');
+        });
+    }
+
+    function showNotification() {
+        const notification = document.getElementById('copyNotification');
+        notification.classList.add('notification-show');
+        setTimeout(() => {
+            notification.classList.remove('notification-show');
+        }, 2000); // Notifikasi hilang setelah 2 detik
+    }
+
+    // Fungsi Fallback untuk menyalin teks
+    function fallbackCopyTextToClipboard(text) {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
+        
+        // Memastikan elemen tidak terlihat
+        textArea.style.position = "fixed";
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.width = "2em";
+        textArea.style.height = "2em";
+        textArea.style.padding = "0";
+        textArea.style.border = "none";
+        textArea.style.outline = "none";
+        textArea.style.boxShadow = "none";
+        textArea.style.background = "transparent";
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            var successful = document.execCommand('copy');
+            var msg = successful ? 'successful' : 'unsuccessful';
+            console.log('Fallback: Copying text command was ' + msg);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>
